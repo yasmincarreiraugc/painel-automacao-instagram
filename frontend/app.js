@@ -50,6 +50,7 @@ const ICONS = {
   briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
   play: '<path d="M8 5v14l11-7z"/>',
+  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.4 4.3 5 4.6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   flame: '<path d="M12 21c-4 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.6-8.3.4 1.6 1.4 2.8 2.6 3.4.3-2.6 1.6-5 3.8-6.4-.3 2.8.9 4.8 2.2 6.4 1.2 1.5 1.8 3 1.8 4.9C19.5 18.4 16 21 12 21z"/>',
   target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
@@ -267,7 +268,7 @@ window.checarRetornos = checarRetornos;
 setInterval(checarRetornos, 120000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) checarRetornos(); });
 
-const PAGINAS = ["inicio", "calendario", "roteiros", "negocio", "campanhas", "clientes", "buscador", "analista", "instagram", "quadros", "emalta",
+const PAGINAS = ["inicio", "calendario", "roteiros", "negocio", "campanhas", "clientes", "tiktok", "instagram", "quadros", "emalta",
   "estrategia", "site", "portfolio"];
 function irPara(pagina) {
   if (!PAGINAS.includes(pagina)) pagina = "inicio";
@@ -282,9 +283,8 @@ function irPara(pagina) {
   if (pagina === "negocio") window.Negocio?.abrir();
   if (pagina === "campanhas") window.Campanhas?.abrir();
   if (pagina === "clientes") window.Clientes?.abrir();
-  if (pagina === "buscador") window.Buscador?.abrir();
+  if (pagina === "tiktok") window.TikTok?.abrir();
   if (pagina === "portfolio") window.Portfolio?.abrir();
-  if (pagina === "analista") window.Analista?.abrir();
   if (pagina === "quadros") window.Quadros?.abrir();
   if (pagina === "emalta") window.EmAlta?.abrir();
   if (pagina === "estrategia") window.Estrategia?.abrir();

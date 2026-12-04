@@ -71,8 +71,7 @@
       <button data-page="negocio"><span data-icon="chart"></span> Visão geral</button>
       <button data-page="campanhas"><span data-icon="briefcase"></span> Campanhas</button>
       <button data-page="clientes"><span data-icon="users"></span> Clientes</button>
-      <button data-page="buscador"><span data-icon="eye"></span> Buscador</button>
-      <button data-page="analista"><span data-icon="search"></span> Analista</button>
+      <button data-page="tiktok"><span data-icon="tiktok"></span> TikTok Shop</button>
 
       <p class="nav-grupo">Conteúdo</p>
       <button data-page="instagram"><span data-icon="instagram"></span> Instagram</button>
@@ -125,7 +124,7 @@
         <div>
           <p class="sobretitulo">Seu negócio</p>
           <h1 class="titulo-grande">Visão <mark class="azul">geral</mark></h1>
-          <p class="sub">Tudo que entrou e o que falta entrar, somando campanhas e clientes.</p>
+          <p class="sub">Tudo que entrou e o que falta entrar, somando campanhas, clientes e TikTok Shop.</p>
         </div>
       </div>
       <div id="negocio-conteudo"></div>
@@ -157,30 +156,17 @@
       <div id="clientes-conteudo"></div>
     </section>
 
-    <!-- Buscador: marcas pra UGC e clientes pra bio link e site -->
-    <section data-section="buscador" hidden>
+    <!-- TikTok Shop: comissões de afiliada -->
+    <section data-section="tiktok" hidden>
       <div class="page-head">
         <div>
-          <p class="sobretitulo">Prospecção</p>
-          <h1 class="titulo-grande">Quem <mark>abordar</mark></h1>
-          <p class="sub">Marcas com chance de contratar UGC e negócios que precisam de bio link ou site, com a mensagem pronta.</p>
+          <p class="sobretitulo">Afiliada</p>
+          <h1 class="titulo-grande">TikTok <mark>Shop</mark></h1>
+          <p class="sub">As comissões que você ganhou, o que já caiu e o que o TikTok ainda vai liberar.</p>
         </div>
+        <button class="btn primary" id="tiktok-nova"><span data-icon="plus"></span> Nova comissão</button>
       </div>
-      <div id="buscador-conteudo"></div>
-    </section>
-
-    <!-- Páginas que ainda vão ganhar conteúdo -->
-    <!-- Analista (Claude) -->
-    <section data-section="analista" hidden>
-      <div class="page-head">
-        <div>
-          <p class="sobretitulo">Sua especialista em Instagram</p>
-          <h1 class="titulo-grande">O que está <mark>funcionando</mark></h1>
-          <p class="sub">O Claude olha seus posts e números e diz o que repetir e o que ajustar. Atualiza sozinho toda segunda à meia-noite.</p>
-        </div>
-        <button class="btn primary" id="analista-gerar"><span data-icon="spark"></span> Gerar nova análise</button>
-      </div>
-      <div id="analista-conteudo"></div>
+      <div id="tiktok-conteudo"></div>
     </section>
 
     <!-- Quadros -->

@@ -7,7 +7,7 @@
 create table if not exists public.clientes (
   id               uuid primary key default gen_random_uuid(),
   nome             text not null,
-  servico          text not null default 'bio_link',  -- bio_link / portfolio / site / outro
+  servico          text not null default 'bio_link',  -- bio_link / portfolio / site / figurinhas / outro
   ramo             text not null default '',          -- ex: Confeitaria, Criadora de conteúdo
   origem           text not null default 'instagram', -- instagram / indicacao / whatsapp / outro
   valor            numeric(12,2) not null default 0,

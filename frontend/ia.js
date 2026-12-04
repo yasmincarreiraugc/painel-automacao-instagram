@@ -1,6 +1,6 @@
 // =====================================================================
 // ia.js: páginas que usam o Claude (função claude-ia):
-//   Analista, Quadros, Em alta e Estratégia.
+//   Quadros, Em alta e Estratégia.
 // Usa as peças do app.js (sb, api, $, $$, esc, fmt, icon, toast, store)
 // e do negocio.js (tabela, diaMes, hojeIso).
 // =====================================================================
@@ -50,73 +50,6 @@ async function postsComMetricas() {
   ]);
   return { tudo, d30, d90 };
 }
-
-// ---------------------------------------------------------------------
-// ANALISTA
-// ---------------------------------------------------------------------
-window.Analista = (() => {
-  let rodando = false;
-  async function abrir() {
-    const box = $("#analista-conteudo");
-    if (rodando) return;
-    box.innerHTML = `<p class="sub">Carregando...</p>`;
-    render(await lerCfg("analise_ig"));
-  }
-
-  function render(a) {
-    const box = $("#analista-conteudo");
-    if (!a) {
-      box.innerHTML = `<div class="card empty"><div class="ico">${icon("search")}</div><h2>Nenhuma análise ainda</h2>
-        <p>O Claude olha todos os seus posts e números e te diz o que está funcionando, o que ajustar e o que repetir.</p>
-        <button class="btn primary" data-analisar>${icon("spark")} Gerar análise</button></div>`;
-      $("[data-analisar]", box).addEventListener("click", gerar);
-      return;
-    }
-    box.innerHTML = `
-      <div class="an-cabeca">
-        <div class="tom rosa nota-geral"><span>Nota geral</span><b>${esc(a.nota_geral)}</b><small>${fmt(a.posts_analisados)} posts analisados em ${dataBR(a.gerado_em)}</small></div>
-        <div class="card resumo-ia"><h2>${icon("spark")} Resumo</h2><p>${esc(a.resumo)}</p></div>
-      </div>
-      <div class="grid dois">
-        <div class="card"><h2>${icon("check")} O que está funcionando</h2>
-          <ul class="ia-lista">${(a.funciona || []).map((f) => `<li class="bom"><b>${esc(f.titulo)}</b><p>${esc(f.porque)}</p>${f.exemplo ? `<small>Exemplo: ${esc(f.exemplo)}</small>` : ""}</li>`).join("")}</ul></div>
-        <div class="card"><h2>${icon("edit")} O que ajustar</h2>
-          <ul class="ia-lista">${(a.ajustar || []).map((f) => `<li class="ajuste"><b>${esc(f.titulo)}</b><p>${esc(f.porque)}</p>${f.como ? `<small>Como: ${esc(f.como)}</small>` : ""}</li>`).join("")}</ul></div>
-      </div>
-      <div class="grid tres" style="margin-top:12px">
-        <div class="card"><h2>${icon("refresh")} Repita isso</h2><div class="chips-ia">${(a.repetir || []).map((r) => `<span class="chip">${esc(r)}</span>`).join("")}</div></div>
-        <div class="card"><h2>${icon("video")} Formatos</h2><ul class="ia-mini">${(a.formatos || []).map((f) => `<li><b>${esc(f.formato)}</b> ${esc(f.veredito)}</li>`).join("")}</ul></div>
-        <div class="card"><h2>${icon("calendar")} Frequência</h2><p class="ia-txt">${esc(a.frequencia)}</p></div>
-      </div>
-      <div class="grid dois" style="margin-top:12px">
-        <div class="card"><h2>${icon("chat")} Ganchos e legendas</h2><p class="ia-txt">${esc(a.ganchos_e_legendas)}</p></div>
-        <div class="card"><h2>${icon("target")} Próximos passos</h2><ol class="passos">${(a.proximos_passos || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ol></div>
-      </div>`;
-  }
-
-  async function gerar() {
-    if (rodando) return;
-    rodando = true;
-    const box = $("#analista-conteudo");
-    box.innerHTML = carregandoIA("Juntando seus posts e números...");
-    const { tudo, d30, d90 } = await postsComMetricas();
-    if (!tudo?.connected) { rodando = false; box.innerHTML = `<div class="soft-box">Não consegui ler o seu Instagram agora. Tente de novo.</div>`; return; }
-    box.innerHTML = carregandoIA(`O Claude está analisando seus ${fmt(tudo.posts.length)} posts. Leva cerca de 1 minuto.`);
-    const r = await chamaIA("analista", { posts: tudo.posts, totais30: d30?.totais, totais90: d90?.totais, perfil: tudo.perfil });
-    rodando = false;
-    if (!r.ok) { box.innerHTML = avisoIA(r); return; }
-    toast("Análise pronta!", "ok");
-    render(r.resultado);
-  }
-
-  let ligado = false;
-  return {
-    abrir() {
-      if (!ligado) { ligado = true; $("#analista-gerar").addEventListener("click", gerar); }
-      abrir();
-    },
-  };
-})();
 
 // ---------------------------------------------------------------------
 // QUADROS: séries fixas de conteúdo, com os vídeos de cada uma.
